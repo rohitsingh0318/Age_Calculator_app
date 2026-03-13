@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Advanced Age Calculator</title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+
+<style>
+
+body{
+background:linear-gradient(135deg,#0f172a,#1e3a8a,#6d28d9);
+min-height:100vh;
+display:flex;
+justify-content:center;
+align-items:flex-start;   /* center ki jagah top */
+font-family:sans-serif;
+padding:20px;
+}
+.glass{
+backdrop-filter:blur(20px);
+background:rgba(255,255,255,0.08);
+border-radius:20px;
+padding:25px;
+width:100%;
+max-width:420px;
+margin-top:20px;
+color:white;
+box-shadow:0 20px 40px rgba(0,0,0,0.4);
+border:1px solid rgba(255,255,255,0.1);
+}
+
+.number{
+font-size:38px;
+font-weight:bold;
+color:#38bdf8;
+}
+
+button{
+background:linear-gradient(45deg,#3b82f6,#9333ea);
+color:white;
+font-weight:bold;
+transition:0.3s;
+}
+
+button:hover{
+transform:scale(1.05);
+box-shadow:0 10px 20px rgba(0,0,0,0.3);
+}
+input::placeholder{
+color:#94a3b8;
+}
+input:focus{
+outline:none;
+box-shadow:0 0 10px #3b82f6;
+}
+
+@media (max-width:480px){
+
+body{
+padding:15px;
+}
+
+.glass{
+width:100%;
+margin-top:10px;
+padding:20px;
+}
+
+h1{
+font-size:22px;
+}
+
+}
+
+
+</style>
+
+</head>
+
+<body>
+
+<div class="glass text-center">
+
+<h1 class="text-3xl font-bold mb-6">Age Calculator</h1>
+
+<input
+type="text"
+id="dob"
+placeholder="Enter DOB (DD/MM/YYYY)"
+class="text-black p-3 rounded-lg w-full mb-4"
+/>
+
+<button
+onclick="calculateAge()"
+class="bg-white text-black px-6 py-3 rounded-lg w-full hover:scale-105 transition"
+>
+Calculate Age
+</button>
+
+<div id="result" class="mt-8 space-y-3"></div>
+
+</div>
+
+<script>
+
+let liveTimer;
+
+function animateValue(el,start,end,duration){
+
+let startTime=null;
+
+function animation(currentTime){
+
+if(!startTime) startTime=currentTime;
+
+let progress=Math.min((currentTime-startTime)/duration,1);
+
+el.innerHTML=Math.floor(progress*(end-start)+start);
+
+if(progress<1){
+requestAnimationFrame(animation);
+}
+
+}
+
+requestAnimationFrame(animation);
+
+}
+
+function calculateAge(){
+
+clearInterval(liveTimer)
+
+let dob=document.getElementById("dob").value;
+
+let parts=dob.split("/");
+
+let birthDate=new Date(parts[2],parts[1]-1,parts[0]);
+
+let today=new Date();
+
+let years=today.getFullYear()-birthDate.getFullYear();
+let months=today.getMonth()-birthDate.getMonth();
+let days=today.getDate()-birthDate.getDate();
+
+if(days<0){
+months--;
+days+=30;
+}
+
+if(months<0){
+years--;
+months+=12;
+}
+
+let diff=today-birthDate;
+let totalDays=Math.floor(diff/(1000*60*60*24));
+
+let nextBirthday=new Date(today.getFullYear(),birthDate.getMonth(),birthDate.getDate());
+
+if(today>nextBirthday){
+nextBirthday.setFullYear(today.getFullYear()+1)
+}
+
+let daysLeft=Math.ceil((nextBirthday-today)/(1000*60*60*24));
+
+document.getElementById("result").innerHTML=`
+
+<div class="fade show text-xl mb-3">🎉 Your Age</div>
+
+<div class="fade show">
+<span id="y" class="number">0</span> Years
+</div>
+
+<div class="fade show">
+<span id="m" class="number">0</span> Months
+</div>
+
+<div class="fade show">
+<span id="d" class="number">0</span> Days
+</div>
+
+<div class="mt-6 fade show">
+📅 Total Days Lived: <span id="daysLived">${totalDays}</span>
+</div>
+
+<div class="fade show">
+🎂 Next Birthday In: <span>${daysLeft}</span> Days
+</div>
+
+<div class="fade show">
+⏱ Live Age: <span id="seconds"></span> seconds
+</div>
+
+`;
+
+animateValue(document.getElementById("y"),0,years,1500)
+animateValue(document.getElementById("m"),0,months,1500)
+animateValue(document.getElementById("d"),0,days,1500)
+
+startLiveCounter(birthDate)
+
+}
+
+function startLiveCounter(birthDate){
+
+liveTimer=setInterval(()=>{
+
+let now=new Date()
+
+let seconds=Math.floor((now-birthDate)/1000)
+
+document.getElementById("seconds").innerHTML=seconds.toLocaleString()
+
+},1000)
+
+}
+
+</script>
+
+</body>
+</html>
