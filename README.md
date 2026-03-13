@@ -120,3 +120,16 @@ Aspiring Full Stack Developer
 ## License
 
 This project is open-source and available under the **MIT License**.
+
+## ⭐ Support the Project
+
+If you find this **Age Calculator App** useful or interesting, please consider giving the repository a **⭐ star on GitHub**.
+
+Your support helps:
+
+* Increase the visibility of the project
+* Encourage further improvements
+* Motivate the developer to build more useful projects
+
+It only takes a second and means a lot. Thank you for your support! 🚀
+
